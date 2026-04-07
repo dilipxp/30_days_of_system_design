@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Server Demo</title>
+</head>
+<body>
+    <h1>Client Server Demo</h1>
+    <button id="btn">Call Server</button>
+    <p id="output">Waiting for server response...</p>
+
+
+    <script>
+        const btn = document.getElementById('btn');
+        const output = document.getElementById('output');
+
+        function autoResetOutput(delay = 5000) {
+            setTimeout(() => {
+                output.textContent = 'Waiting for server response...';
+            }, delay);
+        }
+
+        btn.addEventListener('click', async () => {
+            try {
+                const res = await fetch('http://localhost:3000/hello');
+                const data = await res.json();
+                output.textContent = data.message;
+                console.log(data);
+                autoResetOutput(5000);
+            } catch (error) {
+                output.textContent = 'Error fetching data from server.';
+                console.error(error);
+                autoResetOutput(5000);
+            }
+        });
+    </script>
+</body>
+</html>
